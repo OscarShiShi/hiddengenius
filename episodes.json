@@ -1,0 +1,26 @@
+[
+ {
+  "id": "ep01",
+  "title": "Why do plane windows have a tiny hole?",
+  "duration": 65.8,
+  "caption": "That tiny hole in your plane window is secretly keeping you safe ✈️ #airplane #aviation #howitworks #engineering #didyouknow #learnontiktok",
+  "video": "videos/ep01.mp4",
+  "poster": "videos/ep01.jpg"
+ },
+ {
+  "id": "ep02",
+  "title": "How do headphones delete sound?",
+  "duration": 74.1,
+  "caption": "Your headphones aren't blocking noise. They're fighting it with more sound 🎧 #headphones #noisecancelling #howitworks #physics #didyouknow #learnontiktok",
+  "video": "videos/ep02.mp4",
+  "poster": "videos/ep02.jpg"
+ },
+ {
+  "id": "ep03",
+  "title": "Why do planes dim the lights for landing?",
+  "duration": 67.1,
+  "caption": "Planes don't dim the lights so you can sleep. It's a safety trick for your eyes ✈️ #airplane #aviation #flying #howitworks #didyouknow #learnontiktok",
+  "video": "videos/ep03.mp4",
+  "poster": "videos/ep03.jpg"
+ }
+]

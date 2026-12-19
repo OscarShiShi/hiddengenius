@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Studio · Hidden Genius</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f8ff,#0b1426);--card:light-dark(#ffffff,#13213a);--ink:light-dark(#0f1b2d,#eef4ff);--sub:light-dark(#46566e,#a9bcd9);--line:light-dark(#dbe5f3,#243652);--accent:#2f6bff;--soft:light-dark(#eef3fb,#0d1a30);--ok:#18a558;--bad:#e5484d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+header{background:linear-gradient(160deg,#2f7cf6,#59a8ff);color:#fff}
+.wrap{max-width:760px;margin:0 auto;padding:0 18px}
+.top{display:flex;align-items:center;gap:14px;padding:22px 0}
+.top img{width:52px;height:52px;border-radius:14px}
+.top h1{margin:0;font-size:24px;line-height:1.1}
+.top p{margin:2px 0 0;opacity:.9;font-size:14px}
+main{display:grid;gap:18px;padding:22px 0 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+h2{margin:0 0 12px;font-size:19px}
+h3{margin:18px 0 8px;font-size:15px}
+p{margin:0 0 10px;color:var(--sub)}
+.muted{color:var(--sub);font-size:14px}
+button{font:600 15px system-ui,sans-serif;padding:11px 20px;border-radius:999px;border:0;background:var(--accent);color:#fff;cursor:pointer}
+button.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+button:disabled{opacity:.45;cursor:not-allowed}
+input[type=password],input[type=datetime-local],select,textarea{font:inherit;color:var(--ink);background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:10px 12px;width:100%}
+textarea{min-height:110px;resize:vertical}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.acct{display:flex;gap:14px;align-items:center}
+.acct img{width:56px;height:56px;border-radius:50%;background:var(--soft);object-fit:cover}
+.acct b{font-size:17px}
+.eps{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.ep{border:2px solid var(--line);border-radius:14px;overflow:hidden;cursor:pointer;background:var(--soft);text-align:left;padding:0;color:var(--ink)}
+.ep img{width:100%;aspect-ratio:9/12;object-fit:cover;object-position:top;display:block}
+.ep span{display:block;padding:8px 10px;font-size:13px;font-weight:600}
+.ep[aria-pressed=true]{border-color:var(--accent);box-shadow:0 0 0 3px rgba(47,107,255,.25)}
+.post{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:640px){.post{grid-template-columns:200px minmax(0,1fr)}}
+video{width:100%;border-radius:14px;background:#000;aspect-ratio:9/16}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0}
+label.chk input{margin-top:4px;width:18px;height:18px}
+.note{background:var(--soft);border-radius:12px;padding:10px 12px;font-size:14px;color:var(--sub)}
+.note b{color:var(--ink)}
+.switch{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.err{color:var(--bad);font-size:14px;min-height:1em}
+.okmsg{color:var(--ok);font-weight:600}
+.count{text-align:right;font-size:12px;color:var(--sub)}
+ul.list{list-style:none;padding:0;margin:0}
+ul.list li{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}
+.pill{font-size:12px;font-weight:700;border-radius:999px;padding:2px 10px;background:var(--soft);color:var(--sub);white-space:nowrap}
+.pill.posted{background:#d6f5e3;color:#11683a}.pill.failed{background:#fde2e2;color:#a32025}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header><div class="wrap top">
+  <img src="logo.png" alt="Hidden Genius logo" width="52" height="52">
+  <div><h1>Hidden Genius Studio</h1><p>Post the channel's episodes to TikTok</p></div>
+</div></header>
+
+<div class="wrap"><main>
+  <section class="card" id="setup" hidden>
+    <h2>Setup in progress</h2>
+    <p>The Studio isn't connected to its server yet. Check back once setup is finished.</p>
+  </section>
+
+  <section class="card" id="gate" hidden>
+    <h2>Studio passcode</h2>
+    <p>Only the channel owner can use the Studio.</p>
+    <div class="row"><input type="password" id="pass" placeholder="Passcode" autocomplete="current-password" style="flex:1"><button id="passBtn">Continue</button></div>
+    <p class="err" id="passErr"></p>
+  </section>
+
+  <section class="card" id="connect" hidden>
+    <h2>TikTok account</h2>
+    <p>Connect the Hidden Genius TikTok account. You'll sign in on TikTok's own page; the Studio never sees your password.</p>
+    <button id="connectBtn">Connect TikTok</button>
+    <p class="err" id="connErr"></p>
+  </section>
+
+  <section class="card" id="account" hidden>
+    <h2>TikTok account</h2>
+    <div class="row" style="justify-content:space-between">
+      <div class="acct"><img id="avatar" alt=""><div><b id="nick"></b><div class="muted" id="uname"></div></div></div>
+      <button class="ghost" id="disconnectBtn">Disconnect</button>
+    </div>
+  </section>
+
+  <section class="card" id="composer" hidden>
+    <h2>Post an episode</h2>
+    <div class="eps" id="eps"></div>
+    <div id="form" hidden>
+      <h3 id="epTitle"></h3>
+      <div class="post">
+        <video id="preview" controls playsinline preload="metadata"></video>
+        <div>
+          <label for="caption"><b>Caption</b></label>
+          <textarea id="caption" maxlength="2200"></textarea>
+          <div class="count"><span id="capCount">0</span> / 2200</div>
+
+          <h3><label for="privacy">Who can view this video</label></h3>
+          <select id="privacy"><option value="" selected disabled>Select who can view</option></select>
+
+          <h3>Allow viewers to</h3>
+          <label class="chk"><input type="checkbox" id="allowComment"><span>Comment <span class="muted" id="commentOff"></span></span></label>
+          <label class="chk"><input type="checkbox" id="allowDuet"><span>Duet <span class="muted" id="duetOff"></span></span></label>
+          <label class="chk"><input type="checkbox" id="allowStitch"><span>Stitch <span class="muted" id="stitchOff"></span></span></label>
+
+          <h3 class="switch"><label for="disclose">Disclose video content</label><input type="checkbox" id="disclose" style="width:20px;height:20px"></h3>
+          <p class="muted">Turn on to disclose that this video promotes goods or services in exchange for something of value.</p>
+          <div id="discloseBox" hidden>
+            <label class="chk"><input type="checkbox" id="brandOrganic"><span><b>Your brand</b><br><span class="muted">You are promoting yourself or your own business. The video will be labeled "Promotional content".</span></span></label>
+            <label class="chk"><input type="checkbox" id="brandContent"><span><b>Branded content</b><br><span class="muted">You are promoting another brand or a third party. The video will be labeled "Paid partnership".</span></span></label>
+            <p class="err" id="discloseErr"></p>
+          </div>
+
+          <div class="note" style="margin-top:12px">This video will be labeled <b>AI-generated</b> on TikTok.</div>
+          <p class="err" id="durErr"></p>
+
+          <p class="muted" id="consent" style="margin-top:14px"></p>
+          <div class="row">
+            <button id="postBtn" disabled>Post to TikTok</button>
+            <input type="datetime-local" id="when" style="width:auto">
+            <button class="ghost" id="schedBtn" disabled>Schedule</button>
+          </div>
+          <p class="err" id="postErr"></p>
+          <div class="note" id="statusBox" hidden></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="queueCard" hidden>
+    <h2>Scheduled and recent posts</h2>
+    <ul class="list" id="queue"></ul>
+  </section>
+</main></div>
+
+<script src="config.js"></script>
+<script>
+const C = window.HG_CONFIG || {}, $ = id => document.getElementById(id);
+const PRIV = { PUBLIC_TO_EVERYONE: 'Everyone', MUTUAL_FOLLOW_FRIENDS: 'Friends', FOLLOWER_OF_CREATOR: 'Followers', SELF_ONLY: 'Only me' };
+let pass = localStorage.getItem('hg_pass') || '', creator = null, episodes = [], ep = null;
+
+async function api(path, body) {
+  const r = await fetch(C.api + path, { method: body ? 'POST' : 'GET', headers: { 'x-studio-pass': pass, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) { const e = new Error(j.message || j.error || `Error ${r.status}`); e.code = j.error; throw e; }
+  return j;
+}
+const show = (...ids) => ['setup', 'gate', 'connect', 'account', 'composer', 'queueCard'].forEach(id => $(id).hidden = !ids.includes(id));
+
+async function start() {
+  if (!C.api || !C.clientKey) return show('setup');
+  if (!pass) return show('gate');
+  try {
+    const a = await api('/account');
+    showAccount(a);
+  } catch (e) {
+    if (e.code === 'wrong_passcode') { localStorage.removeItem('hg_pass'); pass = ''; show('gate'); $('passErr').textContent = 'That passcode is not right.'; return; }
+    show('connect');
+    if (e.code !== 'not_connected') $('connErr').textContent = e.message;
+  }
+}
+
+function showAccount({ user, creator: c }) {
+  creator = c;
+  $('avatar').src = c.creator_avatar_url || user.avatar_url || '';
+  $('nick').textContent = c.creator_nickname || user.display_name || 'TikTok account';
+  $('uname').textContent = c.creator_username ? '@' + c.creator_username : '';
+  show('account', 'composer', 'queueCard');
+  renderEpisodes(); loadQueue();
+}
+
+$('passBtn').onclick = async () => {
+  pass = $('pass').value.trim(); if (!pass) return;
+  localStorage.setItem('hg_pass', pass); $('passErr').textContent = ''; start();
+};
+$('pass').onkeydown = e => { if (e.key === 'Enter') $('passBtn').click(); };
+
+$('connectBtn').onclick = async () => {
+  try { const { authorize_url, state } = await api('/state'); sessionStorage.setItem('hg_state', state); location.href = authorize_url; }
+  catch (e) { $('connErr').textContent = e.message; }
+};
+$('disconnectBtn').onclick = async () => { await api('/disconnect', {}); creator = null; show('connect'); };
+
+async function renderEpisodes() {
+  if (!episodes.length) episodes = await (await fetch('episodes.json', { cache: 'no-cache' })).json();
+  $('eps').innerHTML = '';
+  for (const e of episodes) {
+    const b = document.createElement('button'); b.className = 'ep'; b.type = 'button'; b.setAttribute('aria-pressed', 'false');
+    b.innerHTML = `<img src="${e.poster}" alt=""><span></span>`; b.querySelector('span').textContent = e.title;
+    b.onclick = () => pick(e, b); $('eps').appendChild(b);
+  }
+}
+
+function pick(e, btn) {
+  ep = e;
+  document.querySelectorAll('.ep').forEach(x => x.setAttribute('aria-pressed', String(x === btn)));
+  $('form').hidden = false; $('epTitle').textContent = e.title;
+  $('preview').src = e.video; $('preview').poster = e.poster;
+  $('caption').value = e.caption; $('capCount').textContent = e.caption.length;
+  const sel = $('privacy'); sel.innerHTML = '<option value="" selected disabled>Select who can view</option>';
+  for (const o of creator.privacy_level_options) { const opt = document.createElement('option'); opt.value = o; opt.textContent = PRIV[o] || o; sel.appendChild(opt); }
+  for (const [k, off] of [['Comment', creator.comment_disabled], ['Duet', creator.duet_disabled], ['Stitch', creator.stitch_disabled]]) {
+    const box = $('allow' + k); box.checked = false; box.disabled = !!off;
+    $(k.toLowerCase() + 'Off').textContent = off ? '(turned off in your TikTok settings)' : '';
+  }
+  $('disclose').checked = false; $('brandOrganic').checked = false; $('brandContent').checked = false; $('discloseBox').hidden = true;
+  $('durErr').textContent = e.duration > creator.max_video_post_duration_sec ? `This video is ${Math.round(e.duration)} s, longer than this account can post (${creator.max_video_post_duration_sec} s).` : '';
+  $('statusBox').hidden = true; $('postErr').textContent = '';
+  refresh();
+}
+
+function refresh() {
+  const branded = $('disclose').checked && $('brandContent').checked;
+  const self = [...$('privacy').options].find(o => o.value === 'SELF_ONLY');
+  if (self) { self.disabled = branded; self.textContent = branded ? 'Only me (not available for branded content)' : 'Only me'; if (branded && $('privacy').value === 'SELF_ONLY') $('privacy').value = ''; }
+  const discloseOk = !$('disclose').checked || $('brandOrganic').checked || $('brandContent').checked;
+  $('discloseErr').textContent = discloseOk ? '' : 'Choose at least one option to disclose.';
+  const music = '<a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank" rel="noopener">Music Usage Confirmation</a>';
+  const brand = '<a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank" rel="noopener">Branded Content Policy</a>';
+  $('consent').innerHTML = `By posting, you agree to TikTok's ${branded ? brand + ' and ' : ''}${music}.`;
+  const ready = ep && $('privacy').value && discloseOk && !$('durErr').textContent && $('caption').value.trim();
+  $('postBtn').disabled = !ready; $('schedBtn').disabled = !ready || !$('when').value;
+}
+['privacy', 'disclose', 'brandOrganic', 'brandContent', 'when'].forEach(id => $(id).addEventListener('change', () => { if (id === 'disclose') $('discloseBox').hidden = !$('disclose').checked; refresh(); }));
+$('caption').oninput = () => { $('capCount').textContent = $('caption').value.length; refresh(); };
+
+function payload() {
+  return {
+    episode: ep.id, video_url: new URL(ep.video, location.href).href, duration: ep.duration, title: $('caption').value,
+    privacy_level: $('privacy').value, allow_comment: $('allowComment').checked, allow_duet: $('allowDuet').checked, allow_stitch: $('allowStitch').checked,
+    brand_organic_toggle: $('disclose').checked && $('brandOrganic').checked, brand_content_toggle: $('disclose').checked && $('brandContent').checked,
+  };
+}
+
+$('postBtn').onclick = async () => {
+  $('postBtn').disabled = true; $('postErr').textContent = '';
+  try {
+    const { publish_id } = await api('/post', payload());
+    $('statusBox').hidden = false; $('statusBox').innerHTML = '<b>Sent to TikTok.</b> It can take a few minutes for the video to process and appear on your profile.';
+    poll(publish_id, 0); loadQueue();
+  } catch (e) { $('postErr').textContent = e.message; refresh(); }
+};
+
+async function poll(id, n) {
+  try {
+    const s = await api('/status', { publish_id: id });
+    const st = s.status || 'PROCESSING';
+    if (st === 'PUBLISH_COMPLETE') { $('statusBox').innerHTML = '<span class="okmsg">Posted ✓</span> The video is live on your TikTok account.'; return; }
+    if (st === 'FAILED') { $('statusBox').innerHTML = `<b>TikTok couldn't post it:</b> ${s.fail_reason || 'unknown reason'}`; return; }
+    $('statusBox').innerHTML = `<b>Processing on TikTok…</b> (${st.replaceAll('_', ' ').toLowerCase()}) It can take a few minutes to appear on your profile.`;
+  } catch (e) { /* keep polling */ }
+  if (n < 60) setTimeout(() => poll(id, n + 1), 5000);
+}
+
+$('schedBtn').onclick = async () => {
+  $('postErr').textContent = '';
+  try { await api('/schedule', { ...payload(), at: new Date($('when').value).toISOString() }); $('statusBox').hidden = false; $('statusBox').innerHTML = '<span class="okmsg">Scheduled ✓</span> It will post automatically at that time.'; loadQueue(); }
+  catch (e) { $('postErr').textContent = e.message; }
+};
+
+async function loadQueue() {
+  const { queue, history } = await api('/queue');
+  const name = id => (episodes.find(e => e.id === id) || {}).title || id;
+  const ul = $('queue'); ul.innerHTML = '';
+  const rows = [...queue.filter(q => q.state !== 'posted').map(q => ({ t: q.at, ep: q.post.episode, st: q.state, id: q.id })),
+                ...history.map(h => ({ t: h.at, ep: h.episode, st: 'posted' }))].sort((a, b) => b.t.localeCompare(a.t));
+  if (!rows.length) ul.innerHTML = '<li class="muted">Nothing yet.</li>';
+  for (const r of rows.slice(0, 20)) {
+    const li = document.createElement('li');
+    li.innerHTML = `<span><b></b><br><span class="muted"></span></span><span class="pill ${r.st}">${r.st}</span>`;
+    li.querySelector('b').textContent = name(r.ep); li.querySelector('.muted').textContent = new Date(r.t).toLocaleString();
+    if (r.st === 'waiting') { const x = document.createElement('button'); x.className = 'ghost'; x.textContent = 'Cancel'; x.style.padding = '4px 12px';
+      x.onclick = async () => { await api('/unschedule', { id: r.id }); loadQueue(); }; li.appendChild(x); }
+    ul.appendChild(li);
+  }
+  $('queueCard').hidden = false;
+}
+
+start();
+</script>
+</body>
+</html>

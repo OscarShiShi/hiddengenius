@@ -25,15 +25,26 @@ button{margin-top:12px;font:600 16px system-ui,sans-serif;padding:10px 22px;bord
   <code id="code" hidden></code>
   <button id="copy" hidden>Copy code</button>
 </div>
+<script src="config.js"></script>
 <script>
-const q = new URLSearchParams(location.search);
-const code = q.get('code'), err = q.get('error');
+const q = new URLSearchParams(location.search), C = window.HG_CONFIG || {};
+const code = q.get('code'), err = q.get('error'), state = q.get('state');
 const $ = id => document.getElementById(id);
-if (code) {
-  $('title').textContent = 'Account connected';
+const pass = localStorage.getItem('hg_pass');
+function showCode() {
+  $('title').textContent = 'Almost connected';
   $('msg').textContent = 'Copy this one-time code and give it to Claude in your chat. It expires in a few minutes.';
   $('code').textContent = code; $('code').hidden = false; $('copy').hidden = false;
   $('copy').onclick = async () => { await navigator.clipboard.writeText(code); $('copy').textContent = 'Copied'; };
+}
+if (code && C.api && pass && state) {
+  $('title').textContent = 'Connecting…';
+  $('msg').textContent = 'Finishing the connection with TikTok.';
+  fetch(C.api + '/exchange', { method: 'POST', headers: { 'content-type': 'application/json', 'x-studio-pass': pass }, body: JSON.stringify({ code, state }) })
+    .then(async r => { const j = await r.json().catch(() => ({})); if (!r.ok) throw new Error(j.message || 'Could not connect'); location.replace('studio.html?connected=1'); })
+    .catch(e => { $('title').textContent = 'Not connected'; $('msg').textContent = e.message + '. Go back to the Studio and press Connect again.'; });
+} else if (code) {
+  showCode();
 } else if (err) {
   $('title').textContent = 'Not connected';
   $('msg').textContent = 'TikTok said: ' + (q.get('error_description') || err) + '. You can close this page and try again.';
