@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Genius Vault · Everyday Genius</title>
+<meta name="description" content="Bonus facts from every Everyday Genius video, the Survival Cheat Sheet, and the Genius Quiz. New drops twice a day.">
+<meta property="og:title" content="The Genius Vault 🧠">
+<meta property="og:description" content="Bonus facts, the Survival Cheat Sheet and the Genius Quiz. New drops every day.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#6c4cf5,#1b1240);--bg2:light-dark(#8f6bff,#2a1c63);--card:light-dark(#ffffff,#1f1a3a);--ink:light-dark(#1d1640,#f1edff);--sub:light-dark(#5d5680,#b9b0e0);--line:light-dark(#e7e2fb,#352c63);--y:#ffd43b;--pink:#fe2c55;--green:#20b15a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:linear-gradient(180deg,var(--bg),var(--bg2) 60%,var(--bg));color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px}
+header{color:#fff;text-align:center;padding:34px 10px 10px}
+h1{font:400 clamp(40px,11vw,64px)/1 'Luckiest Guy',sans-serif;margin:0;letter-spacing:1px;text-shadow:0 5px 0 rgba(0,0,0,.25)}
+h1 b{color:var(--y);font-weight:400}
+.in{display:inline-block;margin-top:12px;background:rgba(255,255,255,.16);border-radius:999px;padding:8px 16px;font-weight:700}
+.stats{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:14px 0 4px}
+.stats span{background:#fff;color:#1d1640;border-radius:14px;padding:8px 12px;font-weight:900;font-size:14px;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+nav{display:flex;gap:8px;overflow-x:auto;padding:16px 0 6px;scrollbar-width:none}
+nav a{flex:none;color:#fff;text-decoration:none;font-weight:900;font-size:14px;padding:9px 14px;border-radius:999px;background:rgba(255,255,255,.18)}
+main{display:grid;gap:18px;padding:10px 0 50px}
+section{background:var(--card);border-radius:24px;padding:18px;box-shadow:0 8px 0 rgba(0,0,0,.2);scroll-margin-top:12px}
+h2{font:400 28px/1.1 'Luckiest Guy',sans-serif;margin:0 0 4px;letter-spacing:.5px}
+.lead{color:var(--sub);margin:0 0 14px;font-weight:500}
+.drop{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start}
+.drop img,.fact img{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:14px;display:block;background:var(--line)}
+.tag{display:inline-block;font-size:12px;font-weight:900;letter-spacing:1px;border-radius:8px;padding:3px 8px;margin-bottom:6px;color:#fff;background:var(--pink)}
+.tag.g{background:var(--green)}.tag.d{background:#6c757d}
+.facts{display:grid;gap:12px}
+.fact{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start;border-top:1px solid var(--line);padding-top:12px}
+.fact h3,.drop h3{margin:0 0 4px;font-size:15px;line-height:1.3}
+.fact p,.drop p{margin:0;font-size:15px}
+.locked{filter:blur(5px);user-select:none}
+.surv{display:grid;gap:12px}
+.sv{border:2px solid var(--line);border-radius:18px;padding:14px}
+.sv h3{margin:0 0 8px;font-size:18px}
+.sv ol{margin:0 0 8px;padding-left:22px}.sv li{margin:3px 0;font-weight:700}
+.never{color:#e03131;font-weight:900;font-size:14px;margin:4px 0}
+.if{background:light-dark(#fff3bf,#3b3417);border-radius:12px;padding:8px 10px;font-size:14px;font-weight:700}
+.lock{display:flex;gap:12px;align-items:center;color:var(--sub);font-weight:700}
+.lock b{font-size:28px}
+button,.btn{font:900 16px Montserrat,sans-serif;border:0;border-radius:999px;background:var(--pink);color:#fff;padding:13px 22px;min-height:46px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:8px}
+button:disabled{background:#adb5bd;cursor:default}
+button.alt,.btn.alt{background:var(--y);color:#1d1640}
+button:focus-visible,.btn:focus-visible,a:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.q{font-weight:900;font-size:19px;margin:6px 0 12px}
+.opts{display:grid;gap:8px}
+.opts button{background:light-dark(#f1edff,#2c2552);color:var(--ink);justify-content:flex-start;text-align:left;border-radius:16px;font-weight:700}
+.opts button.ok{background:var(--green);color:#fff}.opts button.no{background:#e03131;color:#fff}
+.prog{height:10px;border-radius:5px;background:var(--line);overflow:hidden;margin-bottom:6px}.prog i{display:block;height:100%;background:var(--y);width:0;transition:width .3s}
+.score{text-align:center}.score .big{font:400 64px/1 'Luckiest Guy',sans-serif;color:var(--pink)}
+.gear{display:grid;gap:10px}
+.gi{display:grid;grid-template-columns:44px minmax(0,1fr) auto;gap:10px;align-items:center;border-top:1px solid var(--line);padding-top:10px}
+.gi .e{font-size:30px;text-align:center}.gi h3{margin:0;font-size:15px}.gi p{margin:0;font-size:13px;color:var(--sub)}
+.gi a{font-weight:900;font-size:14px;color:#fff;background:var(--pink);border-radius:999px;padding:9px 14px;text-decoration:none;white-space:nowrap}
+.note{font-size:12px;color:var(--sub);margin-top:10px}
+.soon{display:flex;gap:10px;align-items:center;background:light-dark(#f1edff,#2c2552);border-radius:14px;padding:10px 12px;margin-top:8px;font-weight:700;font-size:14px}
+footer{color:#fff;text-align:center;font-size:13px;opacity:.85;padding:0 0 30px}
+footer a{color:#fff}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#1d1640;color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>THE GENIUS <b>VAULT</b> 🧠</h1>
+  <div class="in">You commented GENIUS. You're in.</div>
+  <div class="stats" id="stats"></div>
+  <nav aria-label="Vault sections">
+    <a href="#today">Today's drop</a><a href="#survival">Survival cheat sheet</a><a href="#quiz">Genius quiz</a><a href="#facts">All bonus facts</a><a href="#gear">Gear</a>
+  </nav>
+</header>
+<main class="wrap">
+  <section id="today"><h2>Today's drop</h2><p class="lead">The bonus fact that didn't fit in the video. New ones drop twice a day, with every new video.</p><div id="drop"></div><div id="soon"></div></section>
+  <section id="survival"><h2>Survival cheat sheet</h2><p class="lead">The right answer to every challenge, in one place. Save it as your lock screen so it's there when it matters.</p>
+    <div class="surv" id="surv"></div>
+    <div class="row"><button id="wall" class="alt">📱 Save as lock screen</button></div>
+    <div class="note" id="wallnote">Opens an image. Press and hold it, then Save to Photos, and set it as your wallpaper.</div>
+  </section>
+  <section id="quiz"><h2>Are you a genius?</h2><p class="lead">10 questions from the videos. Score 8 or more and you're officially an Everyday Genius.</p><div id="qz"></div></section>
+  <section id="facts"><h2>All bonus facts</h2><p class="lead">One for every video so far.</p><div class="facts" id="list"></div></section>
+  <section id="gear"><h2>Genius-approved gear</h2><p class="lead">Cheap stuff from the videos that's worth keeping around.</p><div class="gear" id="gr"></div>
+    <div class="note">Some of these links may be affiliate links: if you buy something, we may earn a small commission at no extra cost to you.</div></section>
+  <section><h2>What should I explain next?</h2><p class="lead">Comment your idea under any video. The best ones get their own episode.</p>
+    <div class="row"><a class="btn" href="https://www.tiktok.com/@hiddengenius3d" target="_blank" rel="noopener">Follow on TikTok</a><a class="btn alt" href="https://www.instagram.com/everydaygenius3d/" target="_blank" rel="noopener">Follow on Instagram</a></div></section>
+</main>
+<footer>Everyday Genius · everyday science in 60 seconds</footer>
+<div class="toast" id="toast" role="status"></div>
+<script>
+(async () => {
+const V = await (await fetch('vault.json', { cache: 'no-cache' })).json();
+const now = new Date(new URLSearchParams(location.search).get('now') || Date.now());
+const open = iso => new Date(iso) <= now;
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const fmt = iso => new Date(iso).toLocaleString(undefined, { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' });
+const toast = m => { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('on'); setTimeout(() => t.classList.remove('on'), 2200); };
+const thumb = id => `../videos/${id}.jpg`;
+const epOpen = e => !e.spoiler || open(e.date);
+
+// ---- facts: everything made so far; Part 2 answers wait for their post time
+const facts = V.episodes.filter(epOpen).sort((a, b) => b.n - a.n);
+const latest = [...facts].filter(e => open(e.date)).sort((a, b) => new Date(b.date) - new Date(a.date))[0] || facts[facts.length - 1];
+const survOpen = V.survival.filter(s => open(s.date));
+document.getElementById('stats').innerHTML = `<span>🧠 ${facts.length} bonus facts</span><span>🛟 ${survOpen.length}/${V.survival.length} survival answers</span><span>❓ ${V.quiz.length} quiz questions</span>`;
+const factCard = (e, big) => `<div class="${big ? 'drop' : 'fact'}"><img src="${thumb(e.id)}" alt="" loading="lazy"><div>
+  ${open(e.date) && (now - new Date(e.date)) < 864e5 * 2 ? '<span class="tag">NEW</span> ' : ''}<h3>Ep ${e.n} · ${esc(e.title)}</h3><p>${esc(e.bonus)}</p></div></div>`;
+document.getElementById('drop').innerHTML = latest ? factCard(latest, true) : '';
+const next = [...V.episodes.filter(e => !open(e.date)).map(e => ({ date: e.date, title: e.spoiler ? 'Locked bonus fact (unlocks with the video)' : e.title })), ...V.upcoming]
+  .sort((a, b) => new Date(a.date) - new Date(b.date))[0];
+document.getElementById('soon').innerHTML = next ? `<div class="soon">🔒 <span>Next drop: <b>${esc(next.title)}</b> · ${fmt(next.date)}</span></div>` : '';
+document.getElementById('list').innerHTML = facts.map(e => factCard(e)).join('') +
+  V.episodes.filter(e => !epOpen(e)).map(e => `<div class="fact"><img src="${thumb(e.id)}" alt="" loading="lazy"><div><span class="tag d">🔒 ${fmt(e.date)}</span><h3>Ep ${e.n} · ${esc(e.title)}</h3><p class="locked">This bonus fact unlocks when the video goes live.</p></div></div>`).join('');
+
+// ---- survival cheat sheet
+document.getElementById('surv').innerHTML = V.survival.map(s => open(s.date) ? `<div class="sv"><h3>${s.emoji} ${esc(s.title)}</h3>
+  <ol>${s.do.map(x => `<li>${esc(x)}</li>`).join('')}</ol><div class="never">❌ Never: ${s.never.map(esc).join(' · ')}</div><div class="if">⚠️ ${esc(s.if)}</div></div>`
+  : `<div class="sv"><div class="lock"><b>🔒</b><div><h3 style="margin:0">${s.emoji} ${esc(s.title)}</h3>Unlocks when Part 2 goes live: ${fmt(s.date)}</div></div></div>`).join('');
+const wall = document.getElementById('wall');
+if (!survOpen.length) { wall.disabled = true; wall.textContent = '🔒 Lock screen unlocks with the first answer'; document.getElementById('wallnote').textContent = `First answer drops ${fmt(V.survival[0].date)}. Come back then.`; }
+wall.addEventListener('click', async () => {
+  await document.fonts.ready;
+  const c = document.createElement('canvas'); c.width = 1080; c.height = 1920; const g = c.getContext('2d');
+  const gr = g.createLinearGradient(0, 0, 0, 1920); gr.addColorStop(0, '#1b1240'); gr.addColorStop(1, '#3b1f8f'); g.fillStyle = gr; g.fillRect(0, 0, 1080, 1920);
+  g.textAlign = 'center'; g.fillStyle = '#ffd43b'; g.font = '84px "Luckiest Guy"'; g.fillText('SURVIVAL', 540, 560);
+  g.fillStyle = '#fff'; g.fillText('CHEAT SHEET 🧠', 540, 650);
+  let y = 740; g.textAlign = 'left';
+  const wrap = (text, x, maxW, lh, font, color) => { g.font = font; g.fillStyle = color; let line = ''; for (const w of text.split(' ')) { const t = line ? line + ' ' + w : w; if (g.measureText(t).width > maxW) { g.fillText(line, x, y); y += lh; line = w; } else line = t; } if (line) { g.fillText(line, x, y); y += lh; } };
+  for (const s of survOpen) {
+    y += 20; wrap(`${s.emoji} ${s.title.toUpperCase()}`, 90, 900, 56, '900 46px Montserrat', '#ffd43b');
+    s.do.forEach((d, i) => wrap(`${i + 1}. ${d}`, 110, 880, 44, '700 36px Montserrat', '#ffffff'));
+    wrap(`❌ Never: ${s.never.join(', ')}`, 110, 880, 44, '900 34px Montserrat', '#ff8787');
+    y += 10;
+  }
+  g.textAlign = 'center'; g.font = '700 30px Montserrat'; g.fillStyle = 'rgba(255,255,255,.7)'; g.fillText('Everyday Genius · comment GENIUS for more', 540, 1840);
+  const url = c.toDataURL('image/png');
+  const w = window.open(); if (w) { w.document.write(`<title>Survival cheat sheet</title><body style="margin:0;background:#000"><img src="${url}" style="width:100%;display:block" alt="Survival cheat sheet lock screen">`); }
+  else { const a = document.createElement('a'); a.href = url; a.download = 'survival-cheat-sheet.png'; a.click(); }
+});
+
+// ---- quiz: 10 questions from videos that are out (Part 2 answers only after they air)
+const pool = V.quiz.filter(q => { const e = V.episodes.find(x => x.id === q.ep); return e && epOpen(e) && (!e.spoiler || open(e.date)); });
+const qz = document.getElementById('qz');
+let Q = [], i = 0, score = 0;
+const start = () => { Q = [...pool].sort(() => Math.random() - 0.5).slice(0, 10); i = 0; score = 0; ask(); };
+const ask = () => {
+  if (i >= Q.length) return done();
+  const q = Q[i];
+  qz.innerHTML = `<div class="prog"><i style="width:${i / Q.length * 100}%"></i></div><div class="note">Question ${i + 1} of ${Q.length}</div><div class="q">${esc(q.q)}</div>
+    <div class="opts">${q.options.map((o, k) => `<button data-k="${k}">${esc(o)}</button>`).join('')}</div>`;
+  qz.querySelectorAll('.opts button').forEach(b => b.addEventListener('click', () => {
+    const k = +b.dataset.k; qz.querySelectorAll('.opts button').forEach(x => x.disabled = true);
+    qz.querySelectorAll('.opts button')[q.a].classList.add('ok'); if (k !== q.a) b.classList.add('no'); else score++;
+    setTimeout(() => { i++; ask(); }, 900);
+  }));
+};
+const done = () => {
+  const r = score >= 8 ? ['CERTIFIED EVERYDAY GENIUS 🧠', 'Screenshot this and flex in the comments.'] : score >= 5 ? ['ALMOST A GENIUS 🤓', 'Watch a few more episodes and try again.'] : ['GENIUS IN TRAINING 🐣', 'The videos will get you there. Try again!'];
+  qz.innerHTML = `<div class="score"><div class="big">${score}/${Q.length}</div><h3>${r[0]}</h3><p class="lead">${r[1]}</p>
+    <div class="row" style="justify-content:center"><button id="share">📤 Challenge a friend</button><button class="alt" id="again">Try again</button></div></div>`;
+  document.getElementById('again').onclick = start;
+  document.getElementById('share').onclick = async () => {
+    const text = `I scored ${score}/${Q.length} on the Everyday Genius quiz 🧠 Bet you can't beat me:`;
+    const url = location.href.split('#')[0].split('?')[0];
+    try { if (navigator.share) await navigator.share({ title: 'Genius Quiz', text, url }); else { await navigator.clipboard.writeText(text + ' ' + url); toast('Copied! Paste it to a friend'); } } catch {}
+  };
+};
+qz.innerHTML = `<button id="go">Start the quiz</button>`; document.getElementById('go').onclick = start;
+
+// ---- gear
+const tag = V.amazonTag ? `&tag=${encodeURIComponent(V.amazonTag)}` : '';
+document.getElementById('gr').innerHTML = V.gear.map(x => `<div class="gi"><div class="e">${x.emoji}</div><div><h3>${esc(x.name)}</h3><p>${esc(x.why)}</p></div>
+  <a href="https://www.amazon.com/s?k=${encodeURIComponent(x.query)}${tag}" target="_blank" rel="noopener sponsored">See options</a></div>`).join('');
+})();
+</script>
+</body>
+</html>

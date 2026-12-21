@@ -1,0 +1,425 @@
+{
+ "amazonTag": "",
+ "episodes": [
+  {
+   "id": "ep01",
+   "n": 1,
+   "title": "Why do plane windows have a tiny hole?",
+   "date": "2026-12-19T17:00:00-08:00",
+   "bonus": "Plane windows are rounded for a reason. Early jets like the de Havilland Comet had squarer windows, and stress built up at the corners and helped cause cracks. Round corners spread that stress out.",
+   "spoiler": false
+  },
+  {
+   "id": "ep02",
+   "n": 2,
+   "title": "How do headphones delete sound?",
+   "date": "2026-12-20T17:00:00-08:00",
+   "bonus": "Noise cancelling works best on steady, low sounds like engine hum. Voices and crying babies change too fast to cancel, which is why you can still hear people talking.",
+   "spoiler": false
+  },
+  {
+   "id": "ep03",
+   "n": 3,
+   "title": "Why do planes dim the lights for landing?",
+   "date": "2026-12-22T11:30:00-08:00",
+   "bonus": "It's the same reason the window shades have to be open for takeoff and landing: your eyes are already used to the light outside, and the crew can spot fire or danger through the windows.",
+   "spoiler": false
+  },
+  {
+   "id": "ep04",
+   "n": 4,
+   "title": "Why is the Statue of Liberty green?",
+   "date": "2026-12-22T17:00:00-08:00",
+   "bonus": "The statue's copper skin is only about 2.4 mm thick. That's about two pennies stacked together, stretched over a 151-foot statue.",
+   "spoiler": false
+  },
+  {
+   "id": "ep05",
+   "n": 5,
+   "title": "Why do new tires have rubber hairs?",
+   "date": "2026-12-23T11:30:00-08:00",
+   "bonus": "Those hairs have a name: vent spews. Some tire makers now use tiny valves or slits in the mold instead, so some new tires come out completely bald.",
+   "spoiler": false
+  },
+  {
+   "id": "ep06",
+   "n": 6,
+   "title": "Why are manhole covers round?",
+   "date": "2026-12-23T17:00:00-08:00",
+   "bonus": "Round covers can be rolled instead of carried, which matters, because a lot of them weigh over 100 pounds (45 kg).",
+   "spoiler": false
+  },
+  {
+   "id": "ep07",
+   "n": 7,
+   "title": "How does a microwave cook without fire?",
+   "date": "2026-12-24T11:30:00-08:00",
+   "bonus": "The microwave oven was found by accident. In 1945, engineer Percy Spencer noticed a candy bar had melted in his pocket while he worked next to radar equipment.",
+   "spoiler": false
+  },
+  {
+   "id": "ep08",
+   "n": 8,
+   "title": "Why does your phone die in the cold?",
+   "date": "2026-12-24T17:00:00-08:00",
+   "bonus": "Heat is worse for your battery than cold. Cold drains it for a while, but leaving your phone on a hot dashboard can permanently shrink how much charge it holds.",
+   "spoiler": false
+  },
+  {
+   "id": "ep09",
+   "n": 9,
+   "title": "Why do pilots say Mayday?",
+   "date": "2026-12-25T11:30:00-08:00",
+   "bonus": "Mayday was picked in 1923 by Frederick Stanley Mockford, a senior radio officer at Croydon Airport in London.",
+   "spoiler": false
+  },
+  {
+   "id": "ep10",
+   "n": 10,
+   "title": "How does a toilet flush with no pump?",
+   "date": "2026-12-26T17:00:00-08:00",
+   "bonus": "The S-shaped bend that blocks sewer smells was patented in 1775 by a Scottish watchmaker named Alexander Cumming.",
+   "spoiler": false
+  },
+  {
+   "id": "ep11",
+   "n": 11,
+   "title": "Challenge: your pot of oil catches fire",
+   "date": "2026-12-25T17:00:00-08:00",
+   "bonus": "Oil doesn't even need a flame to catch fire. Heat it enough and it can burst into flames all by itself. If your oil starts smoking, turn the heat down right away.",
+   "spoiler": false
+  },
+  {
+   "id": "ep12",
+   "n": 12,
+   "title": "Grease fire: what happens with each choice",
+   "date": "2026-12-26T11:30:00-08:00",
+   "bonus": "Even a single cup of water on a grease fire can launch a fireball several feet tall. Keep a lid or a fire blanket within reach of the stove.",
+   "spoiler": true
+  },
+  {
+   "id": "ep13",
+   "n": 13,
+   "title": "Bowling ball vs feather",
+   "date": "2026-12-27T11:30:00-08:00",
+   "bonus": "Astronaut David Scott's feather on the Moon came from a falcon, because his lunar module was named Falcon. When the hammer and feather landed together he said: \"Mr. Galileo was correct.\"",
+   "spoiler": false
+  },
+  {
+   "id": "ep14",
+   "n": 14,
+   "title": "Challenge: your car rolls into a lake",
+   "date": "2026-12-27T17:00:00-08:00",
+   "bonus": "Just 12 inches (30 cm) of rushing water can carry away most cars. If a road is flooded, turn around.",
+   "spoiler": false
+  },
+  {
+   "id": "ep15",
+   "n": 15,
+   "title": "Car in water: what happens with each choice",
+   "date": "2026-12-28T11:30:00-08:00",
+   "bonus": "Some newer cars have laminated side windows that a window breaker can't shatter. Check the little label in the corner of your window. If it says laminated, your plan is to roll it down fast.",
+   "spoiler": true
+  },
+  {
+   "id": "ep16",
+   "n": 16,
+   "title": "Why do your ears pop on a plane?",
+   "date": "2026-12-28T17:00:00-08:00",
+   "bonus": "The nose-pinch trick has a name: the Valsalva maneuver, after an Italian doctor who described it over 300 years ago.",
+   "spoiler": false
+  },
+  {
+   "id": "ep17",
+   "n": 17,
+   "title": "Challenge: a rip current pulls you out to sea",
+   "date": "2026-12-29T17:00:00-08:00",
+   "bonus": "Rip currents are behind more than 80% of the rescues surf beach lifeguards make in the US.",
+   "spoiler": false
+  },
+  {
+   "id": "ep18",
+   "n": 18,
+   "title": "Rip current: what happens with each choice",
+   "date": "2026-12-30T11:30:00-08:00",
+   "bonus": "Rip currents don't only happen at the ocean. Big lakes with breaking waves, like the Great Lakes, get them too.",
+   "spoiler": true
+  },
+  {
+   "id": "ep19",
+   "n": 19,
+   "title": "Why is the ocean salty, but rivers aren't?",
+   "date": "2026-12-29T11:30:00-08:00",
+   "bonus": "The Dead Sea is shrinking. Its surface drops about a meter (over 3 feet) every single year.",
+   "spoiler": false
+  }
+ ],
+ "survival": [
+  {
+   "id": "grease",
+   "emoji": "🔥",
+   "title": "Grease fire on the stove",
+   "date": "2026-12-26T11:30:00-08:00",
+   "do": [
+    "Turn off the burner",
+    "Slide a metal lid over the pot and leave it on until it's cool",
+    "No lid? A cookie sheet, or lots of baking soda on a small fire"
+   ],
+   "never": [
+    "Water",
+    "Flour",
+    "Carrying the pot outside"
+   ],
+   "if": "Fire spreads past the pot: get out and call 911"
+  },
+  {
+   "id": "car",
+   "emoji": "🚗",
+   "title": "Car goes into water",
+   "date": "2026-12-28T11:30:00-08:00",
+   "do": [
+    "Seatbelt off",
+    "Window down right away, while the power still works",
+    "Climb out, onto the roof, swim for shore"
+   ],
+   "never": [
+    "Calling 911 before you're out",
+    "Fighting the door"
+   ],
+   "if": "Window won't open: break a SIDE window with a window breaker, never the windshield"
+  },
+  {
+   "id": "rip",
+   "emoji": "🌊",
+   "title": "Caught in a rip current",
+   "date": "2026-12-30T11:30:00-08:00",
+   "do": [
+    "Swim sideways, parallel to the shore",
+    "Then swim back in at an angle",
+    "Too tired? Float on your back, face the beach, wave and yell"
+   ],
+   "never": [
+    "Swimming straight back against it",
+    "Diving under it"
+   ],
+   "if": "Before you swim: a calm-looking gap where waves aren't breaking is often a rip"
+  }
+ ],
+ "quiz": [
+  {
+   "ep": "ep01",
+   "q": "What does the tiny hole in a plane window do?",
+   "options": [
+    "Lets fresh air in",
+    "Makes the outer pane take the pressure",
+    "Drains rainwater",
+    "Nothing, it's a defect"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep02",
+   "q": "How do noise cancelling headphones erase sound?",
+   "options": [
+    "Thick foam",
+    "They play the opposite sound wave",
+    "They turn your music up",
+    "They block your ear canal"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep03",
+   "q": "Why do planes dim the cabin lights for landing?",
+   "options": [
+    "To save power",
+    "So your eyes are ready for the dark in an emergency",
+    "So passengers sleep",
+    "So pilots can see"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep04",
+   "q": "What color was the Statue of Liberty when it was new?",
+   "options": [
+    "Green",
+    "Shiny reddish brown",
+    "Silver",
+    "White"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep05",
+   "q": "Why do new tires have rubber hairs?",
+   "options": [
+    "For extra grip",
+    "Rubber squeezed out of air vents in the mold",
+    "Decoration",
+    "To show wear"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep06",
+   "q": "Why are manhole covers round?",
+   "options": [
+    "Cheaper to make",
+    "A circle can't fall through its own hole",
+    "They look nicer",
+    "Tradition"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep07",
+   "q": "What part of a microwave makes the waves?",
+   "options": [
+    "The turntable",
+    "The magnetron",
+    "The light bulb",
+    "The door"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep08",
+   "q": "Why does your phone die in the cold?",
+   "options": [
+    "The battery's chemistry slows down",
+    "The screen freezes",
+    "Wi-Fi stops working",
+    "It's actually broken"
+   ],
+   "a": 0
+  },
+  {
+   "ep": "ep09",
+   "q": "\"Mayday\" comes from which language?",
+   "options": [
+    "Latin",
+    "German",
+    "French",
+    "Spanish"
+   ],
+   "a": 2
+  },
+  {
+   "ep": "ep10",
+   "q": "What pulls the water out of your toilet bowl?",
+   "options": [
+    "A hidden pump",
+    "A siphon",
+    "A fan",
+    "Air pressure from the tank lid"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep12",
+   "q": "Your pot of oil is on fire. Best move?",
+   "options": [
+    "Throw water on it",
+    "Carry it outside",
+    "Burner off, lid on"
+   ],
+   "a": 2
+  },
+  {
+   "ep": "ep13",
+   "q": "In a vacuum, what hits the ground first?",
+   "options": [
+    "The bowling ball",
+    "The feather",
+    "They land together"
+   ],
+   "a": 2
+  },
+  {
+   "ep": "ep15",
+   "q": "Your car is sinking. What do you do first?",
+   "options": [
+    "Call 911",
+    "Push the door open",
+    "Seatbelt, window, out"
+   ],
+   "a": 2
+  },
+  {
+   "ep": "ep16",
+   "q": "What's the tiny tube that pops your ears?",
+   "options": [
+    "The Eustachian tube",
+    "The windpipe",
+    "The cochlea",
+    "A sinus"
+   ],
+   "a": 0
+  },
+  {
+   "ep": "ep18",
+   "q": "Caught in a rip current. Which way do you swim?",
+   "options": [
+    "Straight to shore",
+    "Parallel to the shore",
+    "Dive under it"
+   ],
+   "a": 1
+  },
+  {
+   "ep": "ep19",
+   "q": "Why don't rivers taste salty?",
+   "options": [
+    "They have zero salt",
+    "Their water keeps moving to the sea",
+    "Fish eat the salt",
+    "Rain washes it out"
+   ],
+   "a": 1
+  }
+ ],
+ "gear": [
+  {
+   "emoji": "🚗",
+   "name": "Car escape tool",
+   "why": "Breaks a side window and cuts a stuck seatbelt. Keep it where you can reach it from the driver's seat.",
+   "query": "car escape tool window breaker seatbelt cutter",
+   "ep": "ep15"
+  },
+  {
+   "emoji": "🔥",
+   "name": "Kitchen fire blanket",
+   "why": "Smothers a pot fire in seconds when you can't find a lid. Hang it near the stove.",
+   "query": "kitchen fire blanket",
+   "ep": "ep12"
+  },
+  {
+   "emoji": "🧯",
+   "name": "Kitchen fire extinguisher",
+   "why": "Pick one rated for cooking oil fires (look for K or B on the label).",
+   "query": "kitchen fire extinguisher grease fire",
+   "ep": "ep12"
+  },
+  {
+   "emoji": "✈️",
+   "name": "Pressure-relief earplugs for flying",
+   "why": "Slow down the pressure change so landing doesn't hurt as much.",
+   "query": "airplane pressure earplugs",
+   "ep": "ep16"
+  },
+  {
+   "emoji": "🔋",
+   "name": "Pocket power bank",
+   "why": "For cold days when your phone suddenly says 1%. Keep it in an inside pocket.",
+   "query": "small power bank",
+   "ep": "ep08"
+  }
+ ],
+ "upcoming": [
+  {
+   "date": "2026-12-30T17:00:00-08:00",
+   "title": "Challenge: a bear walks into your campsite. What do you do?"
+  }
+ ]
+}
